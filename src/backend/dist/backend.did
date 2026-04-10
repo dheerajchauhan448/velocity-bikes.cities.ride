@@ -1,0 +1,192 @@
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = 
+ record {
+   caloriesBurned: nat;
+   co2Saved: float64;
+   createdAt: int;
+   email: text;
+   fullName: text;
+   greenScore: nat;
+   isAdmin: bool;
+   isSuspended: bool;
+   phone: text;
+   totalDistance: float64;
+   totalPaid: nat;
+   totalRides: nat;
+   userId: principal;
+ };
+type StationStatus = 
+ variant {
+   active;
+   maintenance;
+   offline;
+ };
+type Station = 
+ record {
+   address: text;
+   area: text;
+   availableBikes: nat;
+   availableEbikes: nat;
+   city: CityId;
+   freeDocks: nat;
+   isOpen24x7: bool;
+   lastUpdated: int;
+   lat: float64;
+   lng: float64;
+   name: text;
+   stationId: text;
+   status: StationStatus;
+   totalDocks: nat;
+ };
+type RideStatus = 
+ variant {
+   active;
+   completed;
+   paused;
+ };
+type Ride = 
+ record {
+   bookingId: text;
+   currentLat: opt float64;
+   currentLng: opt float64;
+   lastUpdated: int;
+   pausedAt: opt int;
+   rideId: text;
+   startTime: int;
+   status: RideStatus;
+   totalPausedSeconds: nat;
+   userId: principal;
+ };
+type Result_7 = 
+ variant {
+   err: text;
+   ok: Station;
+ };
+type Result_6 = 
+ variant {
+   err: text;
+   ok: Booking;
+ };
+type Result_5 = 
+ variant {
+   err: text;
+   ok: AdminStats;
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok: vec Booking;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: vec UserProfile;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: UserProfile;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: Ride;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok;
+ };
+type CityId = text;
+type BookingStatus = 
+ variant {
+   active;
+   cancelled;
+   completed;
+   pendingPayment;
+ };
+type Booking = 
+ record {
+   actualFare: opt nat;
+   bikeRate: nat;
+   bikeType: BikeType;
+   bookingId: text;
+   caloriesBurned: opt nat;
+   cancellationFee: nat;
+   co2Saved: opt float64;
+   createdAt: int;
+   distanceCovered: opt float64;
+   endTime: opt int;
+   estimatedDuration: nat;
+   estimatedFare: nat;
+   startTime: opt int;
+   stationId: text;
+   status: BookingStatus;
+   stripePaymentId: opt text;
+   userId: principal;
+ };
+type BikeType = 
+ variant {
+   ebike;
+   sport;
+   standard;
+ };
+type AdminStats = 
+ record {
+   activeRides: nat;
+   dailyRides: vec record {
+                     text;
+                     nat;
+                   };
+   healthyStations: nat;
+   revenueByCity: vec record {
+                        text;
+                        nat;
+                      };
+   totalRevenue: nat;
+   totalRidesToday: nat;
+   totalStations: nat;
+   totalUsers: nat;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  admin_update_station: (stationId: text, status: StationStatus,
+   availableBikes: nat, availableEbikes: nat, freeDocks: nat) -> (Result_7);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  cancel_booking: (bookingId: text) -> (Result_6);
+  confirm_payment: (bookingId: text, stripePaymentId: text) -> (Result_6);
+  create_booking: (stationId: text, bikeType: BikeType, durationMins: 
+   nat) -> (Result_6);
+  create_station: (station: Station) -> (Result_7);
+  delete_station: (stationId: text) -> (Result);
+  end_ride: (rideId: text) -> (Result_6);
+  getCallerUserRole: () -> (UserRole) query;
+  get_active_ride: () -> (opt Ride) query;
+  get_admin_stats: () -> (Result_5);
+  get_all_bookings: () -> (Result_4);
+  get_all_users: () -> (Result_3);
+  get_or_create_profile: (fullName: text, email: text, phone: text) ->
+   (Result_2);
+  get_profile: () -> (opt UserProfile) query;
+  get_station: (stationId: text) -> (opt Station) query;
+  get_stations: () -> (vec Station) query;
+  get_stations_by_city: (city: CityId) -> (vec Station) query;
+  get_user_bookings: () -> (vec Booking) query;
+  get_user_rides: () -> (vec Booking) query;
+  isCallerAdmin: () -> (bool) query;
+  pause_ride: (rideId: text) -> (Result_1);
+  rebalance_bikes: (fromStation: text, toStation: text, count: nat) ->
+   (Result);
+  resume_ride: (rideId: text) -> (Result_1);
+  start_ride: (bookingId: text) -> (Result_1);
+  suspend_user: (userId: principal) -> (Result);
+  update_profile: (fullName: text, email: text, phone: text) -> (Result_2);
+  update_ride: (rideId: text, lat: float64, lng: float64) -> (Result_1);
+  update_station_counts: (stationId: text, availableBikes: nat,
+   availableEbikes: nat, freeDocks: nat) -> (Result);
+}

@@ -1,0 +1,25 @@
+{
+  "overview": "VeloCity Bikes is a smart bike-sharing platform for the Tri-City region of Chandigarh, Panchkula, and Mohali. It offers real-time station availability tracking, secure user authentication, instant online payments, a live ride tracker, and a full admin management panel — all wrapped in a vibrant, animated green-themed interface.",
+  "features": [
+    "Live station map with 40 stations across 3 cities, color-coded by bike availability",
+    "3-step booking flow with city, station, and bike type selection",
+    "Stripe-powered multi-stage payment modal with card, UPI, and bank transfer support",
+    "Real-time ride tracker with live timer, distance, speed, fare, calories, and CO2 counter",
+    "User dashboard with booking history, ride stats, wallet, and green eco-score",
+    "Admin panel with station management, user oversight, and revenue analytics",
+    "Rich animations: floating SVG bike, pulse rings, shimmer loaders, countUp stats, scroll reveal",
+    "Responsive design from 320px to 4K with fluid clamp() typography"
+  ],
+  "category": "transportation",
+  "tags": [
+    "bike-sharing",
+    "transportation",
+    "eco-friendly",
+    "real-time",
+    "payments",
+    "admin-panel",
+    "tri-city",
+    "chandigarh"
+  ],
+  "last_updated": "2026-04-10T09:09:06.649Z"
+}
